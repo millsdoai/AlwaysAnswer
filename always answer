@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Always Answer | 24/7 AI Dispatch & Revenue Recovery for Trades</title>
+  <style>
+    :root {
+      --bg-navy: #070d19;
+      --bg-slate: #0d1628;
+      --bg-card: #121f38;
+      --bg-card-hover: #172746;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #0ea5e9;
+      --accent-blue-bright: #38bdf8;
+      --accent-orange: #f97316;
+      --accent-orange-hover: #ea580c;
+      --success: #22c55e;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-navy);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 13, 25, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-orange));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #ffffff;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.25);
+    }
+
+    .brand span.accent {
+      color: var(--accent-orange);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-orange);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-orange-hover);
+    }
+
+    .btn-secondary {
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--accent-blue-bright);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(14, 165, 233, 0.2);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(14, 165, 233, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 25%, rgba(249, 115, 22, 0.14), transparent 40%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #fdba74;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    h1 .blue {
+      color: var(--accent-blue-bright);
+    }
+
+    h1 .orange {
+      color: var(--accent-orange);
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .trust-strip strong {
+      color: var(--text-main);
+    }
+
+    /* Calculator Card */
+    .calc-card {
+      background: linear-gradient(180deg, #13223e 0%, #0d172b 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .calc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .calc-header h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .pill-live {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .slider-group {
+      margin-bottom: 18px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .slider-top label {
+      color: var(--text-muted);
+    }
+
+    .slider-top span {
+      font-weight: 800;
+      color: var(--accent-blue-bright);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-orange);
+      cursor: pointer;
+    }
+
+    .calc-results {
+      background: rgba(7, 13, 25, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 6px 0;
+    }
+
+    .result-row.lost .val {
+      color: #fb923c;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .result-row.recovered .val {
+      color: #4ade80;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .result-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .calc-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 40px;
+    }
+
+    .section-tag {
+      color: var(--accent-blue-bright);
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-blue-bright);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 16px;
+      font-size: 1rem;
+    }
+
+    .icon-badge.orange {
+      background: rgba(249, 115, 22, 0.14);
+      border-color: rgba(249, 115, 22, 0.35);
+      color: #fdba74;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Call Simulator */
+    .sim-box {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      align-items: start;
+    }
+
+    .sim-controls h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .sim-controls p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+
+    .scenario-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .scenario-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .scenario-btn.active,
+    .scenario-btn:hover {
+      border-color: var(--accent-blue-bright);
+      background: rgba(14, 165, 233, 0.12);
+    }
+
+    .chat-window {
+      background: var(--bg-navy);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .msg.caller {
+      align-self: flex-start;
+      background: #1e293b;
+      color: #f1f5f9;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.ai {
+      align-self: flex-end;
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.booked {
+      align-self: center;
+      max-width: 100%;
+      width: 100%;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-weight: 600;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .msg-tag {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+      opacity: 0.8;
+    }
+
+    /* Pricing */
+    .pricing-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pricing-card.featured {
+      background: linear-gradient(180deg, #162849 0%, #101d36 100%);
+      border-color: var(--accent-orange);
+      box-shadow: 0 20px 50px rgba(249, 115, 22, 0.14);
+    }
+
+    .badge-popular {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent-orange);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+
+    .tier-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .tier-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .price-main {
+      font-size: 2.35rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+    }
+
+    .price-main span {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .setup-fee {
+      font-size: 0.88rem;
+      color: var(--accent-blue-bright);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .feature-list li::before {
+      content: "✓ ";
+      color: var(--accent-orange);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .usage-disclaimer {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-top h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .close-btn:hover {
+      color: var(--text-main);
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-navy);
+      color: var(--text-main);
+      font-size: 0.94rem;
+    }
+
+    .success-box {
+      display: none;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #dcfce7;
+      font-size: 0.92rem;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .grid-3,
+      .sim-box {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">AA</div>
+        <span>Always <span class="accent">Answer</span></span>
+      </a>
+      <nav>
+        <a href="#services">How It Works</a>
+        <a href="#simulator">Live Call Demo</a>
+        <a href="#why-us">Why Always Answer</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn btn-primary" onclick="openAuditModal()">Get Free Missed-Call Audit</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" style="border-top: none;">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Built for HVAC • Electrical • Plumbing • Roofing</div>
+          <h1>Stop Losing High-Ticket Jobs to <span class="orange">Voicemail</span>. <span class="blue">Always Answer</span> 24/7.</h1>
+          <p class="hero-sub">
+            When your crew is on a job site or it’s 10:15 PM on a Friday, homeowners don’t leave voicemails—they call the next contractor on Google. We set up done-for-you 24/7 AI voice dispatch, instant missed-call text-backs, and automated follow-up that books real jobs on your calendar.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="openAuditModal()">Book Your Free Audit</button>
+            <a href="#simulator" class="btn btn-secondary">Hear a Live Call Scenario</a>
+            <a href="#pricing" class="btn btn-ghost">See Pricing</a>
+          </div>
+          <div class="trust-strip">
+            <div><strong>24/7/365</strong> Call &amp; Text Coverage</div>
+            <div><strong>Zero Tech Headaches</strong> Done-for-You Setup</div>
+            <div><strong>Trade-Trained</strong> Dispatch Logic</div>
+          </div>
+        </div>
+
+        <!-- Calculator -->
+        <div class="calc-card">
+          <div class="calc-header">
+            <h2>Missed Call Revenue Calculator</h2>
+            <span class="pill-live">Interactive</span>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="missedCalls">Missed calls per week</label>
+              <span id="missedCallsVal">12 calls/wk</span>
+            </div>
+            <input type="range" id="missedCalls" min="2" max="40" value="12" oninput="updateCalculator()" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="avgTicket">Average job value ($)</label>
+              <span id="avgTicketVal">$650</span>
+            </div>
+            <input type="range" id="avgTicket" min="200" max="5000" step="50" value="650" oninput="updateCalculator()" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <label for="closeRate">Close rate on answered leads</label>
+              <span id="closeRateVal">35%</span>
+            </div>
+            <input type="range" id="closeRate" min="10" max="75" step="5" value="35" oninput="updateCalculator()" />
+          </div>
+
+          <div class="calc-results">
+            <div class="result-row lost">
+              <span class="result-label">Estimated Monthly Revenue Left on Table</span>
+              <span class="val" id="monthlyLost">$11,830/mo</span>
+            </div>
+            <div class="result-row recovered">
+              <span class="result-label">Recoverable @ 50% Capture Rate</span>
+              <span class="val" id="monthlyRecovered">$5,915/mo</span>
+            </div>
+          </div>
+          <p class="calc-note">Catching even 2–3 extra service calls or repairs a month can pay for your entire plan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Core Revenue Recovery</span>
+          <h2>Simple Systems That Turn Missed Calls Into Booked Work</h2>
+          <p>No bloated software you have to learn on your own. We build, test, and connect the exact workflows that protect your pipeline.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-badge">01</div>
+            <h3>24/7 AI Voice Receptionist</h3>
+            <p>Answers missed and after-hours calls in a natural, calm voice, separates true emergencies from routine quotes, captures name, address, and issue details, and books directly into your schedule.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge orange">02</div>
+            <h3>Instant Missed-Call Text-Back</h3>
+            <p>Texts callers within seconds if a line goes unanswered or a customer hangs up early—keeping them engaged with your shop instead of dialing the next company on the list.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">03</div>
+            <h3>Quote Follow-Up &amp; Review Engine</h3>
+            <p>Automatically follows up on open estimates so big jobs don’t slip through the cracks, and sends timely review requests after completed jobs to stack up 5-star local proof.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call Simulator -->
+    <section id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">10:15 PM Emergency Scenario</span>
+          <h2>See How Always Answer Handles Real Trade Calls</h2>
+          <p>Click a call scenario below to watch how an emergency dispatch call plays out after hours.</p>
+        </div>
+
+        <div class="sim-box">
+          <div class="sim-controls">
+            <h3>Select a Call Scenario</h3>
+            <p>Test how the dispatcher triages urgency, gathers key details, and locks in next steps without waking you up for non-emergencies.</p>
+            <div class="scenario-btns">
+              <button class="scenario-btn active" onclick="loadScenario('ac', this)">1. No Cooling — 89°F Inside (Urgent)</button>
+              <button class="scenario-btn" onclick="loadScenario('panel', this)">2. Buzzing Breaker &amp; Warm Outlet (Safety Priority)</button>
+              <button class="scenario-btn" onclick="loadScenario('quote', this)">3. Water Heater Quote Request (Standard Booking)</button>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="openAuditModal()">Request a Live Test Call for Your Shop</button>
+          </div>
+
+          <div class="chat-window" id="chatWindow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us -->
+    <section id="why-us">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Why Contractors Choose Us</span>
+          <h2>Built for Field Reality—Not Generic Marketing Hype</h2>
+          <p>Most agencies don’t know the difference between a condenser, a subpanel, and a service diagnostic—and they hand you a dashboard you never open.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-badge orange">✓</div>
+            <h3>Trade-Smart Conversation Flow</h3>
+            <p>Trained around how real HVAC, electrical, plumbing, and roofing calls actually happen—handling urgent safety/comfort issues cleanly without sounding stiff or scripted.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">✓</div>
+            <h3>Done-For-You Setup &amp; Support</h3>
+            <p>We configure your workflows, call routing, calendar booking, and follow-up sequences so you and your techs stay focused on wrench time and job sites.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge orange">✓</div>
+            <h3>Built for Clear ROI</h3>
+            <p>Every workflow is tied to measurable outcomes: fewer missed calls, faster speed-to-lead, more booked appointments, and stronger review velocity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Transparent Investment</span>
+          <h2>Straightforward Plans Built for Profitable Growth</h2>
+          <p>Choose the level of automation that fits your call volume and growth goals today, with room to scale as your shop grows.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Tier 1 -->
+          <div class="card pricing-card">
+            <div>
+              <div class="tier-name">Missed Call Recovery</div>
+              <p class="tier-desc">Stop losing leads when your phone goes unanswered during busy hours.</p>
+              <div class="price-main">$497<span>/mo</span></div>
+              <div class="setup-fee">$1,500 one-time setup</div>
+              <ul class="feature-list">
+                <li>Instant missed-call SMS text-back</li>
+                <li>Automated lead qualification &amp; capture</li>
+                <li>Calendar &amp; appointment booking workflow</li>
+                <li>Missed-call &amp; lead pipeline tracking</li>
+              </ul>
+            </div>
+            <button class="btn btn-secondary" style="width: 100%;" onclick="openAuditModal('Missed Call Recovery ($497/mo)')">Start with Missed Call Recovery</button>
+          </div>
+
+          <!-- Tier 2 -->
+          <div class="card pricing-card featured">
+            <span class="badge-popular">Most Popular</span>
+            <div>
+              <div class="tier-name">AI Voice &amp; Booking Pro</div>
+              <p class="tier-desc">24/7 AI phone coverage that answers, qualifies, and books jobs around the clock.</p>
+              <div class="price-main">$997<span>/mo</span></div>
+              <div class="setup-fee">$2,500 one-time setup</div>
+              <ul class="feature-list">
+                <li>Everything in Missed Call Recovery</li>
+                <li>24/7 AI Voice Receptionist &amp; emergency triage</li>
+                <li>Direct calendar &amp; dispatch booking</li>
+                <li>Automated Google review request workflow</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="openAuditModal('AI Voice & Booking Pro ($997/mo)')">Get AI Voice &amp; Booking Pro</button>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="card pricing-card">
+            <div>
+              <div class="tier-name">Full Revenue Engine</div>
+              <p class="tier-desc">Complete call, follow-up, and reactivation automation for multi-truck shops.</p>
+              <div class="price-main">$1,497<span>/mo</span></div>
+              <div class="setup-fee">$4,500 one-time setup</div>
+              <ul class="feature-list">
+                <li>Everything in AI Voice &amp; Booking Pro</li>
+                <li>Automated unbooked quote &amp; estimate follow-up</li>
+                <li>Past-customer &amp; seasonal tune-up campaigns</li>
+                <li>Priority workflow tuning &amp; expansion support</li>
+              </ul>
+            </div>
+            <button class="btn btn-secondary" style="width: 100%;" onclick="openAuditModal('Full Revenue Engine ($1,497/mo)')">Launch Full Revenue Engine</button>
+          </div>
+        </div>
+
+        <div class="usage-disclaimer">
+          <strong>Usage &amp; Carrier Pass-Through Note:</strong> Monthly plan pricing covers your configured automation workflows, setup, and ongoing support. AI voice minutes, phone numbers, and carrier SMS/A2P messaging usage are billed at pass-through/usage rates or per agreed plan allowance.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <div class="brand-mark">AA</div>
+        <span>Always <span class="accent">Answer</span></span>
+      </div>
+      <div>24/7 AI Dispatch &amp; Revenue Recovery for HVAC, Electrical, Plumbing &amp; Roofing</div>
+      <div><button class="btn btn-ghost" style="padding: 8px 14px; font-size: 0.85rem;" onclick="openAuditModal()">Schedule Free Audit</button></div>
+    </div>
+  </footer>
+
+  <!-- Audit Modal -->
+  <div class="modal-backdrop" id="auditModal" onclick="backdropClose(event)">
+    <div class="modal">
+      <div class="modal-top">
+        <h3>Get Your Free Missed-Call Audit</h3>
+        <button class="close-btn" onclick="closeAuditModal()" aria-label="Close modal">&times;</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+        Tell us about your shop and we’ll show you how many missed calls and after-hours leads you can capture and book automatically.
+      </p>
+      <form id="auditForm" onsubmit="submitAudit(event)">
+        <div class="form-field">
+          <label for="ownerName">Your Name</label>
+          <input type="text" id="ownerName" required placeholder="e.g., Mike Davis" />
+        </div>
+        <div class="form-field">
+          <label for="companyName">Company Name</label>
+          <input type="text" id="companyName" required placeholder="e.g., Davis Heating & Air" />
+        </div>
+        <div class="form-field">
+          <label for="tradeSelect">Primary Trade</label>
+          <select id="tradeSelect">
+            <option value="HVAC">HVAC</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Roofing">Roofing</option>
+            <option value="Multi-Trade / General">Multi-Trade / General</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="planSelect">Interested Plan</label>
+          <select id="planSelect">
+            <option value="Missed Call Recovery ($497/mo)">Missed Call Recovery ($497/mo)</option>
+            <option value="AI Voice & Booking Pro ($997/mo)" selected>AI Voice &amp; Booking Pro ($997/mo)</option>
+            <option value="Full Revenue Engine ($1,497/mo)">Full Revenue Engine ($1,497/mo)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="phoneInput">Best Phone or Email</label>
+          <input type="text" id="phoneInput" required placeholder="(555) 234-5678 or you@company.com" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Request Free Audit</button>
+      </form>
+      <div class="success-box" id="auditSuccess">
+        <strong>Audit Request Recorded!</strong> We have your shop details for <span id="confirmedCompany"></span> and your selected plan. Next step: test your live AI call flow and review your missed-call recovery plan.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateCalculator() {
+      const missedPerWeek = Number(document.getElementById("missedCalls").value);
+      const avgTicket = Number(document.getElementById("avgTicket").value);
+      const closeRate = Number(document.getElementById("closeRate").value) / 100;
+
+      document.getElementById("missedCallsVal").textContent = `${missedPerWeek} calls/wk`;
+      document.getElementById("avgTicketVal").textContent = `$${avgTicket.toLocaleString()}`;
+      document.getElementById("closeRateVal").textContent = `${Math.round(closeRate * 100)}%`;
+
+      const monthlyLost = Math.round(missedPerWeek * 4.33 * avgTicket * closeRate);
+      const monthlyRecovered = Math.round(monthlyLost * 0.5);
+
+      document.getElementById("monthlyLost").textContent = `$${monthlyLost.toLocaleString()}/mo`;
+      document.getElementById("monthlyRecovered").textContent = `$${monthlyRecovered.toLocaleString()}/mo`;
+    }
+
+    const scenarios = {
+      ac: [
+        { role: "ai", label: "Always Answer AI", text: "Thanks for calling, this is Jordan on the after-hours dispatch line. Are you calling about an urgent heating or cooling issue, electrical work, or a quote?" },
+        { role: "caller", label: "Homeowner (10:15 PM)", text: "Hey, my AC just stopped blowing cold air and it’s 89 degrees inside with my kids sleeping upstairs." },
+        { role: "ai", label: "Always Answer AI", text: "Got it—no cooling in 89-degree heat with kids at home is priority one. Can I get your name, street address, and best callback number so I can get this flagged for urgent dispatch?" },
+        { role: "caller", label: "Homeowner", text: "Sure, it’s Sarah Jenkins at 412 Oak Ridge Dr, and my number is 470-555-0194." },
+        { role: "booked", label: "Workflow Complete", text: "Urgent ticket logged • SMS confirmation sent to caller • On-call dispatch notified" }
+      ],
+      panel: [
+        { role: "ai", label: "Always Answer AI", text: "Thanks for calling, how can I help get your electrical issue taken care of tonight?" },
+        { role: "caller", label: "Homeowner (9:40 PM)", text: "One of our kitchen outlets is buzzing and the breaker panel feels warm." },
+        { role: "ai", label: "Always Answer AI", text: "Please turn off that breaker if it’s safe to reach and stay clear of any hot or smoking outlets. I’m marking this as an urgent electrical safety call—what’s your name and address?" },
+        { role: "caller", label: "Homeowner", text: "Marcus Reid, 108 Pinecrest Ave, 470-555-0148." },
+        { role: "booked", label: "Workflow Complete", text: "Safety priority flagged • Callback window booked • Instant text sent with dispatch details" }
+      ],
+      quote: [
+        { role: "ai", label: "Always Answer AI", text: "Thanks for calling, are you dealing with an urgent repair or looking for a quote?" },
+        { role: "caller", label: "Homeowner (6:10 PM)", text: "Just looking for a quote to replace an older water heater—not leaking right now." },
+        { role: "ai", label: "Always Answer AI", text: "Happy to help get that scheduled for a quote. Do mornings or afternoons work better for you this week?" },
+        { role: "caller", label: "Homeowner", text: "Thursday morning around 9 AM works great. Name is Devon Brooks, 730 Cedar Ln, 470-555-0172." },
+        { role: "booked", label: "Workflow Complete", text: "Estimate appointment placed on calendar • Reminder text queued • Lead added to pipeline" }
+      ]
+    };
+
+    function loadScenario(key, btnEl) {
+      document.querySelectorAll(".scenario-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      const chatWindow = document.getElementById("chatWindow");
+      chatWindow.innerHTML = "";
+
+      scenarios[key].forEach((item, idx) => {
+        setTimeout(() => {
+          const div = document.createElement("div");
+          div.className = `msg ${item.role}`;
+          div.innerHTML = `<span class="msg-tag">${item.label}</span>${item.text}`;
+          chatWindow.appendChild(div);
+          chatWindow.scrollTop = chatWindow.scrollHeight;
+        }, idx * 140);
+      });
+    }
+
+    function openAuditModal(preselectPlan) {
+      if (preselectPlan) {
+        const select = document.getElementById("planSelect");
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === preselectPlan) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      document.getElementById("auditForm").style.display = "block";
+      document.getElementById("auditSuccess").style.display = "none";
+      document.getElementById("auditModal").classList.add("open");
+    }
+
+    function closeAuditModal() {
+      document.getElementById("auditModal").classList.remove("open");
+    }
+
+    function backdropClose(e) {
+      if (e.target.id === "auditModal") {
+        closeAuditModal();
+      }
+    }
+
+    function submitAudit(e) {
+      e.preventDefault();
+      const company = document.getElementById("companyName").value.trim();
+      document.getElementById("confirmedCompany").textContent = company || "your shop";
+      document.getElementById("auditForm").style.display = "none";
+      document.getElementById("auditSuccess").style.display = "block";
+    }
+
+    updateCalculator();
+    loadScenario("ac", document.querySelector(".scenario-btn"));
+  </script>
+</body>
+</html>
